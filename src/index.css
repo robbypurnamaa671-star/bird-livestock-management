@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-strong: var(--c-accent-strong);
+  --color-amber: var(--c-amber);
+  --color-amber-soft: var(--c-amber-soft);
+  --color-good: var(--c-good);
+  --color-upcoming: var(--c-upcoming);
+  --color-warn: var(--c-warn);
+  --color-danger: var(--c-danger);
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+:root {
+  --c-bg: #f5f7f2;
+  --c-surface: #ffffff;
+  --c-surface-2: #edf2e9;
+  --c-line: #dbe4d4;
+  --c-ink: #17241a;
+  --c-muted: #5c6d5f;
+  --c-accent: #2d6a3e;
+  --c-accent-strong: #1f4d2c;
+  --c-accent-ink: #ffffff;
+  --c-accent-soft: #dcebd8;
+  --c-amber: #c46a06;
+  --c-amber-soft: #fcefd6;
+  --c-good: #2f855a;
+  --c-upcoming: #2563eb;
+  --c-warn: #b45309;
+  --c-danger: #dc2626;
+  --chart-line: #2d6a3e;
+  --chart-prev: #a4b3a6;
+  --chart-band: #7fb88f;
+  --chart-band-op: 0.14;
+  --chart-grid: #e6ece2;
+  --chart-2: #e09422;
+  --shadow-card: 0 1px 2px rgb(23 36 26 / 0.05), 0 2px 8px rgb(23 36 26 / 0.05);
+  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --sal: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  --sar: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: #0c130e;
+  --c-surface: #132019;
+  --c-surface-2: #1a2a20;
+  --c-line: #26392c;
+  --c-ink: #e5eee6;
+  --c-muted: #93a796;
+  --c-accent: #74c48a;
+  --c-accent-strong: #a3dcb1;
+  --c-accent-ink: #072010;
+  --c-accent-soft: #1d3a27;
+  --c-amber: #f2b04a;
+  --c-amber-soft: #3b2b11;
+  --c-good: #5fd08e;
+  --c-upcoming: #6ea8fe;
+  --c-warn: #fbbf24;
+  --c-danger: #f87171;
+  --chart-line: #74c48a;
+  --chart-prev: #5f7563;
+  --chart-band: #74c48a;
+  --chart-band-op: 0.08;
+  --chart-grid: #1f3126;
+  --chart-2: #f2b04a;
+  --shadow-card: none;
+  color-scheme: dark;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea,
+select {
+  user-select: text;
+  -webkit-user-select: text;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  cursor: pointer;
+}
+
+.pt-safe {
+  padding-top: var(--sat);
+}
+.pb-safe {
+  padding-bottom: var(--sab);
+}
+.px-safe {
+  padding-left: var(--sal);
+  padding-right: var(--sar);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-sheet {
+  animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-fade {
+  animation: fade-in 0.16s ease-out;
+}
+.anim-pop {
+  animation: pop-in 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-sheet,
+  .anim-fade,
+  .anim-pop {
+    animation: none;
+  }
+  .bar-fill {
+    transition: none;
+  }
+}
+
+.bar-fill {
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card-shadow {
+  box-shadow: var(--shadow-card);
+}
+.hero {
+  background: linear-gradient(140deg, #1d4a2a 0%, #2d6a3e 55%, #5b8a3a 100%);
+}
+.dark .hero {
+  background: linear-gradient(140deg, #10301b 0%, #1b4528 55%, #34552a 100%);
+}
+input[type='date'],
+input[type='datetime-local'] {
+  min-height: 44px;
+}
+.prose-art p {
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+}
+.prose-art ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+.prose-art li {
+  margin: 0.25rem 0;
+  line-height: 1.5;
+}
+
+@media print {
+  nav, header, .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+  main { padding-bottom: 0 !important; }
+}
